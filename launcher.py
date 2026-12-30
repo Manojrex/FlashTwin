@@ -19,7 +19,7 @@ if "stop" in sys.argv:
     print("Stop requested for this installation.")
     sys.exit()
 server = uvicorn.Server(
-    uvicorn.Config(app, host="127.0.0.1", port=8741, ws_max_size=8192)
+    uvicorn.Config(app, host="127.0.0.1", port=8741, access_log=False, ws_max_size=8192)
 )
 
 

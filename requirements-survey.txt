@@ -1,0 +1,5 @@
+numpy>=2,<3
+trimesh>=4.7,<6
+pyproj>=3.7,<4
+rasterio>=1.4,<2
+pillow>=11
