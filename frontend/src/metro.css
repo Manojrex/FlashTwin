@@ -1,0 +1,258 @@
+.atlas {
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-rows: 68px minmax(0, 1fr) 34px;
+  background: #081521;
+}
+.atlas header {
+  background: #0e1d2b;
+  position: relative;
+  z-index: 4;
+}
+.atlas a {
+  color: #7bdfda;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cityTag {
+  color: #bbcfde;
+  border-left: 1px solid #2d465c;
+  padding-left: 22px;
+}
+.finder {
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: #08141f;
+  border: 1px solid #2c4256;
+  border-radius: 9px;
+  flex: 1;
+  max-width: 520px;
+  padding-left: 14px;
+  margin: auto;
+  color: #92a8ba;
+}
+.finder input {
+  border: 0;
+  background: transparent;
+  width: 100%;
+}
+.finder section {
+  position: absolute;
+  top: 46px;
+  left: 0;
+  width: 100%;
+  background: #0c1b28;
+  padding: 9px;
+  border: 1px solid #263d51;
+  max-height: 60vh;
+  overflow: auto;
+  border-radius: 12px;
+}
+.finder button,
+.atlas .placeRow {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: var(--line);
+  padding: 13px 4px;
+}
+.atlas button:hover,
+.tabs button[aria-pressed="true"] {
+  color: var(--cyan);
+  background: #14353e;
+}
+.globe {
+  position: relative;
+  overflow: hidden;
+}
+.earth {
+  position: absolute;
+  inset: 0;
+}
+.atlasHud,
+.notice,
+.mapActions {
+  position: absolute;
+  left: 20px;
+  background: #091723eb;
+  border: 1px solid #324653;
+  padding: 15px 18px;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px #0003;
+}
+.atlasHud {
+  top: 20px;
+  pointer-events: none;
+  display: grid;
+  gap: 6px;
+  max-width: 320px;
+}
+.atlasHud strong {
+  font-size: 21px;
+}
+.atlasHud span,
+.atlas .desk p {
+  color: #afc1d0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.atlas .notice {
+  top: 155px;
+  color: #ffce8d;
+}
+.mapActions {
+  bottom: 44px;
+  display: flex;
+  padding: 5px;
+  gap: 4px;
+}
+.mapActions button,
+.tabs button {
+  background: none;
+  border: none;
+}
+.atlas .desk {
+  overflow: auto;
+  padding: 0 21px 22px;
+  border-left: var(--line);
+  background: linear-gradient(#102132, #091622);
+}
+.tabs {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 -10px 24px;
+  padding: 14px 0;
+  border-bottom: var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #102132;
+}
+.tabs button {
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  flex: 1;
+  color: #a0b6c8;
+}
+.atlas small {
+  color: #6fddd3;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+.atlas h2 {
+  font-size: 23px;
+  margin: 10px 0;
+}
+.atlas h3 {
+  font-size: 15px;
+}
+.atlas .stat {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-block: var(--line);
+  padding: 16px 0;
+}
+.stat span {
+  font-size: 12px;
+  color: #94afc4;
+}
+.stat b {
+  display: block;
+  margin-top: 7px;
+  font-size: 19px;
+  color: #e8eff6;
+}
+.atlas .desk .signal {
+  color: #6ddbd1;
+}
+.atlas .desk label {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  margin: 14px 0;
+  color: #d8e4ee;
+}
+.atlas .desk input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #47dacf;
+}
+.atlas .desk input[type="range"] {
+  width: 110px;
+}
+.atlas .desk > button {
+  margin: 5px 0;
+}
+.atlas .placeRow small,
+.finder small {
+  color: #849db3;
+  letter-spacing: 0.3px;
+}
+.atlas .desk .runStorm {
+  width: 100%;
+  background: #4bdfce;
+  color: #06161e;
+  font-weight: bold;
+}
+.atlas footer {
+  display: flex;
+  grid-column: 1/-1;
+  grid-row: 3;
+  font-size: 11px;
+  color: #9bb3c4;
+  gap: 20px;
+  background: #0d1c2b;
+  overflow: auto;
+  white-space: nowrap;
+  padding: 0 16px;
+  border-top: var(--line);
+}
+@media (max-width: 970px) {
+  .cityTag {
+    display: none;
+  }
+  .atlas {
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+  .atlas header {
+    gap: 8px;
+    padding: 0 10px;
+  }
+}
+@media (max-width: 740px) {
+  .atlas {
+    grid-template-columns: 1fr;
+    grid-template-rows: 94px 48vh minmax(0, 1fr) 26px;
+  }
+  .atlas header {
+    flex-wrap: wrap;
+  }
+  .finder {
+    order: 4;
+    flex-basis: 100%;
+  }
+  .atlas footer {
+    grid-row: 4;
+  }
+  .atlasHud {
+    top: 5px;
+    left: 5px;
+    padding: 6px;
+  }
+  .atlasHud strong {
+    font-size: 15px;
+  }
+  .mapActions {
+    bottom: 24px;
+    left: 6px;
+  }
+  .mapActions button {
+    padding: 5px;
+  }
+}

@@ -1,3 +1,4 @@
+import {Metro} from "./Metro"
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -88,7 +89,22 @@ function App() {
     [playing, play] = useState(false),
     [speed, rate] = useState(1),
     [hidden, hide] = useState<string[]>([]),
-    [quality, gpu] = useState(1.5);
+    [quality, gpu] = useState(() => {
+      const c = document.createElement("canvas"),
+        gl = c.getContext("webgl2");
+      if (!gl) return 0.75;
+      const ext = gl.getExtension("WEBGL_debug_renderer_info");
+      const sw =
+        ext &&
+        /swiftshader|llvmpipe|software/i.test(
+          gl.getParameter(ext.UNMASKED_RENDERER_WEBGL),
+        );
+      const low =
+        gl.getParameter(gl.MAX_TEXTURE_SIZE) < 8192 ||
+        navigator.hardwareConcurrency <= 4;
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      return sw ? 0.75 : low ? 1 : 1.5;
+    });
   const [origin, mark] = useState<Pick>(),
     [journey, route] = useState<{ points: number[][]; length: number }>();
   const [pick, select] = useState<Pick>(),
@@ -172,7 +188,7 @@ function App() {
     edit(r.s);
     play(false);
     seek(r.frames.length - 1);
-    return r;
+    return { ...r, id };
   }
   async function simulate(input = s) {
     if (input.minutes > input.duration || input.rain > 300 || input.rain < 0)
@@ -1072,7 +1088,8 @@ function App() {
               Graphics
               <select value={quality} onChange={(e) => gpu(+e.target.value)}>
                 <option value={0.75}>Low</option>
-                <option value={1.5}>Medium</option>
+                <option value={1}>Medium</option>
+                <option value={1.5}>High</option>
                 <option value={2}>Ultra</option>
               </select>
             </label>
@@ -1114,7 +1131,7 @@ function App() {
           <option>Bellandur</option>
           <option>Demo</option>
         </select>
-        <span className="spacer" />
+        <a href="/" onClick={e=>{e.preventDefault();location.hash="";location.reload()}} style={{color:"var(--cyan)"}}>Bengaluru atlas</a><span className="spacer" />
         <button onClick={() => show(8)}>
           <Wind size={16} />
           {weather ? weather.current.temperature_2m + " °C · model" : "Weather"}
@@ -1141,6 +1158,8 @@ function App() {
       <div className="stage">
         {city ? (
           <MapView
+            demo={demo}
+            qualityChange={gpu}
             city={city}
             hidden={hidden}
             quality={quality}
@@ -1276,4 +1295,4 @@ function App() {
     </main>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(location.hash==="#lab"?<App />:<Metro />);

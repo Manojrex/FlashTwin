@@ -481,3 +481,115 @@ footer {
     min-height: 26px;
   }
 }
+.visual {
+  position: absolute;
+  right: 16px;
+  top: 18px;
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+}
+.visual section,
+.visualError,
+.origin,
+.badge,
+.credit {
+  background: #071625de;
+  border: 1px solid #7797a444;
+  border-radius: 8px;
+  padding: 7px 12px;
+  color: #edf9ff;
+}
+.visual section {
+  position: absolute;
+  right: 0;
+  top: 44px;
+  width: 292px;
+  max-height: 55vh;
+  overflow: auto;
+}
+.visual section input {
+  padding: 0;
+  accent-color: #50dfcf;
+}
+.visualError {
+  position: absolute;
+  top: 130px;
+  left: 12%;
+  max-width: 70%;
+  z-index: 6;
+}
+.origin {
+  position: absolute;
+  top: 102px;
+  left: 24px;
+  font-size: 11px;
+  pointer-events: none;
+  max-width: 52%;
+}
+.credit {
+  padding: 3px 6px;
+}
+.stage:has(.cesium-viewer) .credit {
+  display: none;
+}
+.stage:has(.cesium-viewer) .tools,
+.stage:has(.cesium-viewer) .legend {
+  bottom: 72px;
+}
+.tools {
+  flex-wrap: wrap;
+}
+@media (max-width: 1160px) {
+  .legend {
+    bottom: 83px;
+  }
+  .tools {
+    max-width: 96%;
+  }
+}
+@media (max-width: 830px) {
+  .badge,
+  .origin {
+    display: none;
+  }
+  .tools button {
+    padding: 5px;
+  }
+  .visual {
+    top: 5px;
+  }
+  .tools {
+    bottom: 42px;
+  }
+}
+.origin {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.stage:has(.cesium-viewer) .tools small {
+  background: #091928df;
+  padding: 6px;
+}
+@media (max-width: 830px) {
+  .origin {
+    display: block;
+    font-size: 9px;
+    top: 48px;
+    left: 7px;
+    max-width: 82%;
+    padding: 4px;
+  }
+  .stage:has(.cesium-viewer) .legend {
+    display: none;
+  }
+}
+.visual .tilePanel{width:320px;max-height:65vh;line-height:1.5;background:#0a1929f7}
+.tilePanel div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #274358}
+.tilePanel input[type=password]{width:100%;max-width:100%;padding:8px}
+.tilePanel [role=status]{color:#f9c48c;overflow-wrap:anywhere}
+.tilePanel a{margin:0 0 10px}
+.visualError{top:190px;left:18px;max-width:40%}
+.cesium-widget-credits{background:#091928de!important;padding:4px!important;max-width:100%;white-space:normal!important}
+.cesium-credit-logoContainer img{margin-right:12px!important}
