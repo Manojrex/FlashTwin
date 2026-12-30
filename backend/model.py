@@ -34,7 +34,8 @@ class Scenario(BaseModel):
 def run(city, s, progress=lambda n: None):
     start = time.time()
     n = s.grid
-    d = 1000 / n
+    width = city.get("width", 1000)
+    d = width / n
     area = d * d
     z = (
         np.array(city["z"], float)
@@ -63,6 +64,12 @@ def run(city, s, progress=lambda n: None):
     arrival = np.where(depth >= 0.1, 0, -1)
     duration = np.zeros_like(arrival)
 
+    # At each face use exchanged volume per unit width over donor depth.
+    # Keep the largest outgoing speed per donor cell for screening.
+    metro = "width" in city
+    vmax = np.zeros_like(depth)
+    direction = np.zeros_like(depth)
+
     def frame(minute):
         frames.append(
             dict(
@@ -83,7 +90,7 @@ def run(city, s, progress=lambda n: None):
             {"Uniform": 1, "Early": 2 * (1 - t), "Late": 2 * t}[s.curve] if t < 1 else 0
         )
         depth += intensity * dt / 3600000
-        rain += intensity * dt / 3.6
+        rain += intensity * dt * width**2 / 3600000
         incoming = s.inflow * dt
         if s.lake:
             incoming += intensity * dt / 3600000 * s.lakeArea
@@ -120,6 +127,13 @@ def run(city, s, progress=lambda n: None):
         flux = np.minimum(
             0.12 * mobile, dt / d / 0.06 * mobile ** (5 / 3) * np.sqrt(abs(dh) / d)
         )
+        if metro:
+            speed = flux * d / dt / np.maximum(depth[src], 1e-9)
+            speed[depth[src] < 0.005] = 0
+            prior = vmax.copy()
+            np.maximum.at(vmax, src, speed)
+            mask = (speed == vmax[src]) & (speed > prior[src])
+            direction[src[mask]] = dst[mask] - src[mask]
         depth += np.bincount(dst, flux, n * n) - np.bincount(src, flux, n * n)
         peak = np.maximum(peak, depth)
         wet = depth >= 0.1
@@ -147,6 +161,11 @@ def run(city, s, progress=lambda n: None):
         for k in ["road", "building"]
     }
     return dict(
+        **(
+            dict(maxFaceSpeed=vmax.tolist(), flowOffset=direction.astype(int).tolist())
+            if metro
+            else {}
+        ),
         reservoir=(
             dict(input=lake_input, outlet=lake_output, storage=lake_volume, spill=inlet)
             if s.lake

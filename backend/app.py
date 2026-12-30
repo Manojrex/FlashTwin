@@ -302,4 +302,8 @@ def route(project: str, key: str, j: Journey):
     return answer
 
 
+from .visual import install
+install(app)
+from .metro import install_metro
+install_metro(app,db)
 app.mount("/", StaticFiles(directory="frontend/dist", html=True))
